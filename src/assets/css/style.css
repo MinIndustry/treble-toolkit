@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@source "../../formkit.config.ts";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #app {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
