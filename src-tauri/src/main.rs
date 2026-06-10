@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    rustic_toolkit_lib::run()
+    treble_toolkit_lib::run()
 }

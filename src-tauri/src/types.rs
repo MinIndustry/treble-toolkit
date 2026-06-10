@@ -1,5 +1,5 @@
 use crate::analysis::FrequencyData;
-use rustic_meta::{FilterInfo, MetaGenerator, MetaSink};
+use treble_meta::{FilterInfo, MetaGenerator, MetaSink};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 

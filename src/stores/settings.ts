@@ -3,7 +3,7 @@ import { defaults, sections } from "./settingsSchema";
 import { getEngineConfig, setEngineConfig } from "@/utils/tauri-api";
 import type { EngineConfig } from "@/types";
 
-const STORAGE_KEY = "rustic:settings";
+const STORAGE_KEY = "treble:settings";
 
 type SettingsData = Record<string, Record<string, unknown>>;
 

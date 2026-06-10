@@ -18,7 +18,7 @@ import NotificationToast from "./components/NotificationToast.vue";
 import { notifications } from "./stores/notifications";
 
 onMounted(async () => {
-    await listen("rustic-event", (event) => {
+    await listen("treble-event", (event) => {
         const payload = event.payload as any;
 
         if ("Error" in payload) {

@@ -1,6 +1,6 @@
 import { reactive, watch } from "vue";
 
-const STORAGE_KEY = "rustic:spectrogram-settings";
+const STORAGE_KEY = "treble:spectrogram-settings";
 
 export type ColorScheme = "heat" | "plasma" | "viridis" | "grayscale";
 export type FreqScale = "linear" | "log";

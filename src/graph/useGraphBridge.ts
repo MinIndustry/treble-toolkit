@@ -1,5 +1,5 @@
 /**
- * useGraphBridge — composable that bridges BaklavaJS graph events to the Rustic backend.
+ * useGraphBridge — composable that bridges BaklavaJS graph events to the Treble backend.
  *
  * Subscribes to all graph add/remove/connect/disconnect events and forwards
  * them as Tauri IPC calls. Also handles generator play-state changes (▶ ⏸ ✕)

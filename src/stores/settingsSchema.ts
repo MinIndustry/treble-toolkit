@@ -44,7 +44,7 @@ export const defaults: Record<string, Record<string, unknown>> = {
     logging: {
         level: "info",
         log_to_file: false,
-        log_file: "rustic.log",
+        log_file: "treble.log",
         log_to_stdout: true,
     },
 };

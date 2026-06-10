@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "rustic-toolkit",
+  "productName": "treble-toolkit",
   "version": "1.2.0",
-  "identifier": "xyz.minigrim0.rustic-toolkit",
+  "identifier": "xyz.minigrim0.treble-toolkit",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Rustic Toolkit",
+        "title": "Treble Toolkit",
         "width": 800,
         "height": 600,
         "resizable": true

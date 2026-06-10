@@ -3,31 +3,31 @@ use std::sync::Mutex;
 use tauri::{Emitter, Manager};
 use tauri_plugin_fs::FsExt;
 
-use rustic::audio::EventFilter;
-use rustic::prelude::App;
+use treble::audio::EventFilter;
+use treble::prelude::App;
 
 mod analysis;
 mod audio;
 mod commands;
 mod error;
-mod rustic_state;
+mod treble_state;
 mod state;
 mod types;
 
-use rustic_state::RusticState;
+use treble_state::TrebleState;
 
 /// Initialize toolkit-owned logging with colored terminal output and file logging.
 fn init_toolkit_logging() {
     use simplelog::*;
     use std::fs;
 
-    let cache_dir = directories::ProjectDirs::from("xyz", "minigrim0", "rustic")
+    let cache_dir = directories::ProjectDirs::from("xyz", "minigrim0", "treble")
         .map(|d: directories::ProjectDirs| d.cache_dir().to_path_buf().join("toolkit"))
-        .unwrap_or_else(|| std::path::PathBuf::from("/tmp/rustic-toolkit"));
+        .unwrap_or_else(|| std::path::PathBuf::from("/tmp/treble-toolkit"));
 
     let _ = fs::create_dir_all(&cache_dir);
 
-    let log_file_path = cache_dir.join("rustic-toolkit.log");
+    let log_file_path = cache_dir.join("treble-toolkit.log");
 
     let term_config = ConfigBuilder::new()
         .set_time_format_rfc3339()
@@ -65,7 +65,7 @@ fn init_toolkit_logging() {
 pub fn run() {
     init_toolkit_logging();
 
-    log::info!("Starting Rustic Toolkit");
+    log::info!("Starting Treble Toolkit");
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -102,25 +102,25 @@ pub fn run() {
             let scope = app.fs_scope();
             scope.allow_directory("/tmp", true)?;
 
-            // Initialize the rustic audio engine
-            log::info!("Initializing rustic audio engine");
-            let mut rustic_app = App::new();
-            let event_rx = rustic_app.start(EventFilter::default())?;
+            // Initialize the treble audio engine
+            log::info!("Initializing treble audio engine");
+            let mut treble_app = App::new();
+            let event_rx = treble_app.start(EventFilter::default())?;
 
             // Bridge backend events to Tauri frontend events
             log::info!("Starting event bridge thread");
             let tauri_handle = app.handle().clone();
             std::thread::spawn(move || {
-                log::info!("Rustic event bridge started");
+                log::info!("Treble event bridge started");
                 while let Ok(event) = event_rx.recv() {
-                    if let Err(e) = tauri_handle.emit("rustic-event", &event) {
-                        log::error!("Failed to emit rustic event: {e}");
+                    if let Err(e) = tauri_handle.emit("treble-event", &event) {
+                        log::error!("Failed to emit treble event: {e}");
                     }
                 }
-                log::info!("Rustic event bridge shut down");
+                log::info!("Treble event bridge shut down");
             });
 
-            app.manage(Mutex::new(RusticState::new(rustic_app)));
+            app.manage(Mutex::new(TrebleState::new(treble_app)));
 
             log::info!("Setup complete");
             Ok(())

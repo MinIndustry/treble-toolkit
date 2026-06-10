@@ -1,5 +1,5 @@
 /**
- * Tauri IPC layer for the Rustic Toolkit.
+ * Tauri IPC layer for the Treble Toolkit.
  *
  * All functions map 1-to-1 to backend commands.
  * Types are auto-generated from Rust via ts-rs.
@@ -190,12 +190,12 @@ export async function graphSetParameter(
   return invoke<void>("graph_set_parameter", { nodeId, paramName, value });
 }
 
-/** Read the engine configuration from ~/.config/rustic/config.toml (or defaults). */
+/** Read the engine configuration from ~/.config/treble/config.toml (or defaults). */
 export async function getEngineConfig(): Promise<EngineConfig> {
   return invoke<EngineConfig>("get_engine_config");
 }
 
-/** Write the engine configuration back to ~/.config/rustic/config.toml. */
+/** Write the engine configuration back to ~/.config/treble/config.toml. */
 export async function setEngineConfig(config: EngineConfig): Promise<void> {
   return invoke<void>("set_engine_config", { config });
 }

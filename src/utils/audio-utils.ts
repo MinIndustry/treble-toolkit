@@ -1,5 +1,5 @@
 /**
- * Audio utilities for the Rustic Toolkit
+ * Audio utilities for the Treble Toolkit
  *
  * Most analysis (RMS, peak frequency, pitch, note) is now handled by the
  * backend.  This file keeps only client-side helpers.

@@ -2,9 +2,9 @@ use std::collections::HashSet;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 
-use rustic::prelude::App;
+use treble::prelude::App;
 
-pub struct RusticState {
+pub struct TrebleState {
     pub app: App,
     pub next_node_id: AtomicU64,
     /// Generator node IDs currently playing (for compile-state replay).
@@ -13,7 +13,7 @@ pub struct RusticState {
     pub playing_triggers: Mutex<HashSet<u64>>,
 }
 
-impl RusticState {
+impl TrebleState {
     pub fn new(app: App) -> Self {
         Self {
             app,

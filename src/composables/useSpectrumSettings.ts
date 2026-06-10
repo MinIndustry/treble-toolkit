@@ -1,6 +1,6 @@
 import { reactive, readonly, watch, type DeepReadonly } from "vue";
 
-const STORAGE_KEY = "rustic:spectrum-settings";
+const STORAGE_KEY = "treble:spectrum-settings";
 
 export interface SpectrumSettings {
     /** Minimum Hz separation between picked peaks. */

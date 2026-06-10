@@ -1,7 +1,7 @@
 use crate::error::AppError;
-use rustic::app::prelude::FSConfig;
-use rustic::app::prelude::SystemConfig;
-use rustic::audio::{AudioConfig, LogConfig};
+use treble::app::prelude::FSConfig;
+use treble::app::prelude::SystemConfig;
+use treble::audio::{AudioConfig, LogConfig};
 use serde::{Deserialize, Serialize};
 
 /// Mirrors `AppConfig` from the engine but only the user-facing fields.
