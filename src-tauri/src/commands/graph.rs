@@ -17,7 +17,7 @@ pub fn graph_add_node(
     position: (f32, f32),
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<u64, AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     let id = state.next_node_id.fetch_add(1, Ordering::Relaxed);
@@ -38,7 +38,7 @@ pub fn graph_remove_node(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     // Clean up play-state tracking
@@ -58,7 +58,7 @@ pub fn graph_connect(
     to_port: usize,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
@@ -78,7 +78,7 @@ pub fn graph_disconnect(
     to: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
@@ -92,7 +92,7 @@ pub fn graph_start_node(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_nodes.lock().unwrap().insert(id);
@@ -107,7 +107,7 @@ pub fn graph_stop_node(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_nodes.lock().unwrap().remove(&id);
@@ -123,7 +123,7 @@ pub fn graph_kill_node(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_nodes.lock().unwrap().remove(&id);
@@ -140,7 +140,7 @@ pub fn graph_set_parameter(
     value: f32,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
@@ -161,7 +161,7 @@ pub fn graph_modulate(
     param_name: String,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
@@ -182,7 +182,7 @@ pub fn graph_demodulate(
     param_name: String,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
@@ -201,7 +201,7 @@ pub fn graph_trigger_play(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_triggers.lock().unwrap().insert(id);
@@ -221,7 +221,7 @@ pub fn graph_trigger_stop(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_triggers.lock().unwrap().remove(&id);
@@ -241,7 +241,7 @@ pub fn graph_trigger_kill(
     id: u64,
     treble_state: State<'_, Mutex<TrebleState>>,
 ) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state.playing_triggers.lock().unwrap().remove(&id);
@@ -260,7 +260,7 @@ pub fn graph_trigger_kill(
 /// before the compile, preserving audio continuity.
 #[tauri::command]
 pub fn graph_compile(treble_state: State<'_, Mutex<TrebleState>>) -> Result<(), AppError> {
-    let state = treble_state
+    let mut state = treble_state
         .try_lock()
         .map_err(|_| AppError::LockPoisoned)?;
     state
